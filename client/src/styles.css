@@ -1,0 +1,138 @@
+/* La interfaz de Vibe2Web es neutra a propósito: los colores protagonistas
+   son los que genera cada persona. Solo el cobalto marca acciones y foco. */
+:root {
+  --paper: #eef0ec;
+  --panel: #f8f9f6;
+  --ink: #1e2328;
+  --graphite: #555e66;
+  --rule: #cdd2cb;
+  --cobalt: #2f5bea;
+  --cobalt-ink: #ffffff;
+  --display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --sans: 'Instrument Sans', system-ui, sans-serif;
+  --gap: clamp(1rem, 2.5vw, 2rem);
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.55 var(--sans);
+}
+
+button, input, textarea, select { font: inherit; color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.shell {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 var(--gap) 4rem;
+}
+
+/* Cabecera */
+.topbar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.wordmark {
+  font: 800 1.35rem/1 var(--display);
+  letter-spacing: -0.02em;
+}
+.topbar p { margin: 0; color: var(--graphite); font-size: 0.9rem; }
+
+/* Formulario del vibe */
+.intake { padding: clamp(2rem, 6vw, 4.5rem) 0 2rem; max-width: 60rem; }
+.intake h1 {
+  margin: 0 0 1.5rem;
+  font: 800 clamp(2.4rem, 7vw, 5.2rem)/0.95 var(--display);
+  letter-spacing: -0.035em;
+}
+.vibe-box {
+  display: grid;
+  gap: 0.75rem;
+}
+.vibe-box textarea {
+  width: 100%;
+  min-height: 7.5rem;
+  resize: vertical;
+  padding: 1rem 1.1rem;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: #fff;
+  font: 500 clamp(1.1rem, 2.2vw, 1.4rem)/1.4 var(--sans);
+}
+.vibe-box textarea::placeholder { color: #8a9198; }
+.vibe-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.examples { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+.examples span { color: var(--graphite); font-size: 0.85rem; margin-right: 0.25rem; align-self: center; }
+.chip {
+  border: 1px solid var(--rule);
+  background: var(--panel);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.chip:hover { border-color: var(--ink); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  padding: 0.7rem 1.3rem;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn:disabled { opacity: 0.55; cursor: progress; }
+.btn.secondary { background: transparent; color: var(--ink); }
+.btn.small { padding: 0.4rem 0.8rem; font-size: 0.9rem; }
+
+.notice {
+  margin: 0;
+  padding: 0.65rem 0.9rem;
+  border-left: 3px solid var(--cobalt);
+  background: var(--panel);
+  font-size: 0.92rem;
+}
+.notice.error { border-color: #b3261e; }
+
+.empty {
+  border: 2px dashed var(--rule);
+  border-radius: 10px;
+  padding: 3rem var(--gap);
+  color: var(--graphite);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
