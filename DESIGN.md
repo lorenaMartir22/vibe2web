@@ -81,10 +81,6 @@ components:
   stamp-approved:
     textColor: "{colors.magenta-text}"
     rounded: "{rounded.md}"
-  stamp-review:
-    backgroundColor: "{colors.process-yellow}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.md}"
 ---
 
 # Design System: Vibe2Web
@@ -124,7 +120,7 @@ Paper, ink and the four process colours; the user's palette supplies every other
 - **Process cyan** (#00A0DC): header process bar only.
 - **Process magenta** (#E6007E): header bar and the focus ring (3px, 2px offset).
 - **Magenta text** (#C4006B): the "Visto bueno" stamp and error text, where magenta must read as text.
-- **Process yellow** (#FFE500): text selection, the "Revisar" stamp and failing contrast badges.
+- **Process yellow** (#FFE500): text selection, the contrast warning icon and failing contrast badges.
 
 ### Named Rules
 **The Press Owns The Colour Rule.** Process colours appear only where a press would print them: marks, bars, stamps, selection and focus. A process colour filling a panel is a defect.
@@ -164,7 +160,7 @@ Square-ish corners: 4px for controls and plates, 3px for badges and small sample
 
 **Proof frame (signature).** The preview sits inside crop marks at the four corners and registration targets top and bottom, with a slug line giving proof number, identity name and a mini colour bar.
 
-**Stamp.** "Visto bueno" in magenta outline when every text pairing passes AA; "Revisar" in ink on yellow when one does not.
+**Stamp and warning.** "Visto bueno" in magenta outline when every text pairing passes AA. When one does not, a small warning triangle (yellow fill, ink outline, drawn in SVG, with an accessible label) sits right after the "Contraste" title instead of a stamp.
 
 **Plates.** Panels for fonts, motion, contrast and export: plate background, no border, title in condensed 800.
 
