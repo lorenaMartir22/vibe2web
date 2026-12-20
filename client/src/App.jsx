@@ -2,8 +2,12 @@ import { useState } from 'react';
 import VibeForm from './components/VibeForm.jsx';
 import Swatches from './components/Swatches.jsx';
 import ContrastReport from './components/ContrastReport.jsx';
+import FontsPanel from './components/FontsPanel.jsx';
+import MotionPanel from './components/MotionPanel.jsx';
+import Preview from './components/Preview.jsx';
 import { generateTheme } from './lib/api.js';
 import { makeAccessible, withDerived } from './lib/theme.js';
+import { useGoogleFonts } from './lib/useGoogleFonts.js';
 
 export default function App() {
   const [vibe, setVibe] = useState('');
@@ -14,6 +18,8 @@ export default function App() {
   const [lockedRoles, setLockedRoles] = useState([]);
   const [lockedFonts, setLockedFonts] = useState([]);
   const [variation, setVariation] = useState(0);
+
+  useGoogleFonts(theme ? [theme.fonts.heading, theme.fonts.body] : []);
 
   async function handleGenerate() {
     setLoading(true);
@@ -41,6 +47,8 @@ export default function App() {
   const editColor = (role, hex) => {
     setTheme((t) => withDerived({ ...t, colors: { ...t.colors, [role]: hex } }));
   };
+  const editFont = (key, family) => setTheme((t) => ({ ...t, fonts: { ...t.fonts, [key]: family } }));
+  const editMotion = (patch) => setTheme((t) => ({ ...t, motion: { ...t.motion, ...patch } }));
 
   return (
     <div className="shell">
@@ -77,8 +85,16 @@ export default function App() {
 
           <div className="columns">
             <div className="side">
+              <FontsPanel
+                fonts={theme.fonts}
+                lockedFonts={lockedFonts}
+                onToggleLock={toggle(setLockedFonts)}
+                onChange={editFont}
+              />
+              <MotionPanel motion={theme.motion} color={theme.colors.primary} onChange={editMotion} />
               <ContrastReport theme={theme} />
             </div>
+            <Preview theme={theme} />
           </div>
         </main>
       ) : (
