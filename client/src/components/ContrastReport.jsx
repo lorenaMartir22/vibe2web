@@ -6,10 +6,23 @@ export default function ContrastReport({ theme }) {
 
   return (
     <section className="panel">
-      <h2>Contraste</h2>
+      <div className="contrast-head">
+        <h2>Contraste</h2>
+        {failing === 0 ? (
+          <span className="stamp ok">Visto bueno</span>
+        ) : (
+          <span className="warn-icon" role="img" aria-label="Hay combinaciones por revisar" title="Hay combinaciones por revisar">
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.8 22.4 21H1.6z" fill="#FFE500" stroke="#000" strokeWidth="1.8" strokeLinejoin="round" />
+              <path d="M12 9.2v5.6" stroke="#000" strokeWidth="2.2" strokeLinecap="round" />
+              <circle cx="12" cy="17.8" r="1.3" fill="#000" />
+            </svg>
+          </span>
+        )}
+      </div>
       <p className="panel-note">
         {failing === 0
-          ? 'Todas las combinaciones de texto cumplen el nivel AA de accesibilidad.'
+          ? 'Todos los textos cumplen el nivel AA de accesibilidad: la prueba está lista para producción.'
           : `${failing} ${failing === 1 ? 'combinación queda' : 'combinaciones quedan'} por debajo de 4.5:1. Úsalas solo en textos grandes o decorativos.`}
       </p>
       <ul className="contrast-list">

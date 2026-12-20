@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import VibeForm from './components/VibeForm.jsx';
-import Swatches from './components/Swatches.jsx';
+import ColorStrip from './components/ColorStrip.jsx';
 import ContrastReport from './components/ContrastReport.jsx';
 import FontsPanel from './components/FontsPanel.jsx';
 import MotionPanel from './components/MotionPanel.jsx';
@@ -53,9 +53,18 @@ export default function App() {
 
   return (
     <div className="shell">
-      <header className="topbar">
-        <span className="wordmark">Vibe2Web</span>
-        <p>Paleta, tipografías y movimiento a partir de una descripción</p>
+      <header>
+        <div className="topbar">
+          <div className="brand">
+            <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="#000" strokeWidth="1.4">
+              <circle cx="11" cy="11" r="6" />
+              <path d="M11 0v22M0 11h22" />
+            </svg>
+            <span className="wordmark">Vibe2Web</span>
+          </div>
+          <p>Paleta, tipografías y movimiento a partir de una descripción</p>
+        </div>
+        <div className="process-bar" aria-hidden="true"><span /><span /><span /><span /></div>
       </header>
 
       <VibeForm vibe={vibe} setVibe={setVibe} onGenerate={handleGenerate} loading={loading} hasTheme={Boolean(theme)} />
@@ -71,18 +80,19 @@ export default function App() {
             </div>
             {source === 'demo' && (
               <p className="notice">
-                Modo demo: la IA no está conectada y el estilo sale de un generador por palabras clave.
+                <strong>Modo demo.</strong> La IA no está conectada, así que este estilo sale de un generador por palabras clave.
               </p>
             )}
           </div>
 
-          <Swatches
-            colors={theme.colors}
+          <ColorStrip
+            theme={theme}
+            printKey={variation}
             lockedRoles={lockedRoles}
             onToggleLock={toggle(setLockedRoles)}
             onEdit={editColor}
           />
-          <p className="hint">Bloquea los colores que te gusten y pulsa “Generar de nuevo” para cambiar solo el resto.</p>
+          <p className="hint">Bloquea los colores que te gusten y pulsa “Generar otra versión” para cambiar solo el resto.</p>
 
           <div className="columns">
             <div className="side">
@@ -95,7 +105,7 @@ export default function App() {
               <MotionPanel motion={theme.motion} color={theme.colors.primary} onChange={editMotion} />
               <ContrastReport theme={theme} />
             </div>
-            <Preview theme={theme} />
+            <Preview theme={theme} proofNumber={variation} />
           </div>
 
           <ExportPanel theme={theme} />
