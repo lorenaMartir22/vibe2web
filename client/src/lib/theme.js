@@ -26,7 +26,12 @@ export function makeAccessible(theme, lockedRoles = []) {
   }
   if (!keep('muted')) c.muted = ensureContrast(c.muted, c.background, 4.5);
 
-  return { ...theme, colors: c, onPrimary: bestOn(c.primary), onAccent: bestOn(c.accent) };
+  return withDerived({ ...theme, colors: c });
+}
+
+/** Recalcula los colores que dependen de otros (texto encima de botones). */
+export function withDerived(theme) {
+  return { ...theme, onPrimary: bestOn(theme.colors.primary), onAccent: bestOn(theme.colors.accent) };
 }
 
 export function contrastReport(theme) {
