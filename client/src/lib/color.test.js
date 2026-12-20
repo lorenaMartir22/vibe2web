@@ -29,3 +29,8 @@ test('el generador local es determinista y respeta bloqueos', () => {
   assert.equal(locked.colors.primary, '#123456');
   assert.equal(a.fonts.heading, 'Fraunces');
 });
+
+test('las palabras clave no coinciden dentro de otras palabras', () => {
+  assert.equal(localGenerate('startup de ia futurista').name, 'Circuito');
+  assert.notEqual(localGenerate('cafetería con aire retro').name.includes('Circuito'), true);
+});

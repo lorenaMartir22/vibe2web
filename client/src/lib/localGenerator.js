@@ -13,7 +13,7 @@ const RULES = [
   { words: ['fitness', 'deport', 'gym', 'sport', 'energ', 'running'], hue: 8, sat: 85, heading: 'Unbounded', body: 'Outfit', motion: 'enérgica', name: 'Pulso' },
   { words: ['minimal', 'limpi', 'clean', 'sobri'], sat: 12, heading: 'Space Grotesk', body: 'Inter', motion: 'mínima', radius: 4, name: 'Esencial' },
   { words: ['lujo', 'luxury', 'elegan', 'premium', 'joyer'], hue: 42, sat: 55, dark: true, heading: 'Cormorant Garamond', body: 'Manrope', motion: 'elegante', radius: 0, name: 'Gala' },
-  { words: ['tech', 'tecnolog', 'startup', ' ia', 'ai', 'futur', 'cyber', 'saas'], hue: 255, sat: 70, dark: true, heading: 'Sora', body: 'IBM Plex Sans', motion: 'enérgica', name: 'Circuito' },
+  { words: ['tech', 'tecnolog', 'startup', 'ia', 'ai', 'futur', 'cyber', 'saas'], hue: 255, sat: 70, dark: true, heading: 'Sora', body: 'IBM Plex Sans', motion: 'enérgica', name: 'Circuito' },
   { words: ['gaming', 'videojuego', 'gamer'], hue: 280, sat: 80, dark: true, heading: 'Unbounded', body: 'Inter', motion: 'enérgica', name: 'Arcade' },
   { words: ['niñ', 'kids', 'infantil', 'juguet', 'divertid', 'fun'], hue: 45, sat: 90, heading: 'Fredoka', body: 'Nunito', motion: 'juguetona', radius: 24, name: 'Recreo' },
   { words: ['rosa', 'romántic', 'romantic', 'boda', 'wedding', 'pink'], hue: 345, sat: 45, heading: 'Playfair Display', body: 'Crimson Pro', motion: 'elegante', name: 'Pétalo' },
@@ -42,17 +42,29 @@ function rng(seed) {
 
 const pick = (list, r) => list[Math.floor(r() * list.length)];
 
+// Una clave cuenta si una palabra del texto empieza por ella ("otoñ" → "otoñal").
+// Las claves de 3 letras o menos tienen que ser la palabra entera ("ia", no "aire").
+function matchesWord(words, key) {
+  return words.some((w) => (key.length <= 3 ? w === key : w.startsWith(key)));
+}
+
 export function localGenerate(vibe, locks = {}, variation = 0) {
-  const text = ` ${vibe.toLowerCase()} `;
-  const matches = RULES.filter((rule) => rule.words.some((w) => text.includes(w)));
+  const lower = vibe.toLowerCase();
+  const words = lower.split(/[^\p{L}\d]+/u).filter(Boolean);
+  const matches = RULES.filter((rule) =>
+    rule.words.some((key) => (key.includes(' ') ? lower.includes(key) : matchesWord(words, key)))
+  );
   const r = rng(hash(vibe) + variation * 7919);
 
   const get = (key) => matches.find((m) => m[key] !== undefined)?.[key];
   const hue = (get('hue') ?? Math.floor(r() * 360)) + (r() - 0.5) * 16;
   const sat = get('sat') ?? 35 + r() * 40;
   const dark = Boolean(get('dark'));
-  const harmony = pick([30, -30, 150, 180, 210, 120], r);
-  const accentShift = pick([150, 180, -150, 60], r);
+  // Secundario análogo (no compite) y acento complementario más contenido.
+  const harmony = pick([22, -22, 35, -35], r);
+  const accentShift = pick([150, 180, -150, 40], r);
+  // La primera vez se usan las fuentes de la palabra clave; al regenerar, a veces se exploran otras.
+  const useRuleFonts = variation <= 1 || r() < 0.5;
 
   const colors = dark
     ? {
@@ -62,7 +74,7 @@ export function localGenerate(vibe, locks = {}, variation = 0) {
         muted: hslToHex(hue, 10, 68),
         primary: hslToHex(hue, sat, 62),
         secondary: hslToHex(hue + harmony, sat * 0.7, 55),
-        accent: hslToHex(hue + accentShift, Math.min(95, sat + 10), 60)
+        accent: hslToHex(hue + accentShift, Math.min(80, sat), 62)
       }
     : {
         background: hslToHex(hue, sat * 0.35, 96),
@@ -71,13 +83,13 @@ export function localGenerate(vibe, locks = {}, variation = 0) {
         muted: hslToHex(hue, 12, 38),
         primary: hslToHex(hue, sat, 38),
         secondary: hslToHex(hue + harmony, sat * 0.75, 48),
-        accent: hslToHex(hue + accentShift, Math.min(95, sat + 10), 50)
+        accent: hslToHex(hue + accentShift, Math.min(70, sat * 0.85), 40)
       };
 
   for (const [role, hex] of Object.entries(locks.colors || {})) colors[role] = hex;
 
-  const heading = locks.fonts?.heading || (variation === 0 && get('heading')) || pick(HEADING_FONTS, r).family;
-  const body = locks.fonts?.body || (variation === 0 && get('body')) || pick(BODY_FONTS, r).family;
+  const heading = locks.fonts?.heading || (useRuleFonts && get('heading')) || pick(HEADING_FONTS, r).family;
+  const body = locks.fonts?.body || (useRuleFonts && get('body')) || pick(BODY_FONTS, r).family;
   const personality = get('motion') || pick(Object.keys(MOTION_PRESETS), r);
   const durations = { suave: 420, elegante: 600, enérgica: 260, juguetona: 380, mínima: 180 };
 
