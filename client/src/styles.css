@@ -114,6 +114,31 @@ a { text-underline-offset: 0.2em; }
 }
 .chip:hover { border-color: var(--ink); }
 
+/* Guía: discreta y cerrada por defecto */
+.guide { margin-top: 1.25rem; max-width: 46rem; font-size: 0.9rem; color: var(--ink-soft); }
+.guide summary {
+  display: inline-block;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--rule);
+}
+.guide summary::-webkit-details-marker { display: none; }
+.guide summary::after { content: ' +'; }
+.guide[open] summary::after { content: ' \2212'; }
+.guide summary:hover { color: var(--ink); text-decoration-color: currentColor; }
+.guide ol {
+  margin: 0.75rem 0 0;
+  padding: 0.9rem 1.1rem 0.9rem 2.2rem;
+  border-radius: 4px;
+  background: var(--plate);
+  display: grid;
+  gap: 0.5rem;
+  line-height: 1.5;
+}
+.guide strong { color: var(--ink); font-weight: 700; }
+.guide code { font: 0.85em var(--mono); color: var(--ink); }
+
 .btn {
   display: inline-flex;
   align-items: center;

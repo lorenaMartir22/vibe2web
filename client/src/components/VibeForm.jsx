@@ -42,6 +42,29 @@ export default function VibeForm({ vibe, setVibe, onGenerate, loading, hasTheme 
           ))}
         </div>
       </form>
+
+      <details className="guide">
+        <summary>Cómo se usa</summary>
+        <ol>
+          <li>
+            <strong>Describe la sensación.</strong> Di qué es, para quién y cómo debe sentirse: sector, público, época,
+            adjetivos. Cuanto más concreto, mejor resultado.
+          </li>
+          <li>
+            <strong>Ajusta.</strong> Bloquea los colores o fuentes que quieras conservar y pulsa “Generar otra versión”
+            para cambiar solo el resto. Con el lápiz editas cualquier color a mano.
+          </li>
+          <li>
+            <strong>Revisa.</strong> La vista previa aplica el tema a una página de ejemplo. Los textos ilegibles se
+            corrigen solos y el panel de contraste marca lo que queda por debajo de AA.
+          </li>
+          <li>
+            <strong>Exporta.</strong> Copia las variables CSS, el <code>@theme</code> de Tailwind v4, el{' '}
+            <code>tailwind.config.js</code> de v3 o los tokens en JSON y pégalos en tu proyecto. Incluyen el{' '}
+            <code>@import</code> de Google Fonts.
+          </li>
+        </ol>
+      </details>
     </section>
   );
 }
