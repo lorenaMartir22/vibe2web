@@ -6,10 +6,17 @@ export default function ContrastReport({ theme }) {
 
   return (
     <section className="panel">
-      <h2>Contraste</h2>
+      <div className="contrast-head">
+        <h2>Contraste</h2>
+        {failing === 0 ? (
+          <span className="stamp ok">Visto bueno</span>
+        ) : (
+          <span className="stamp review">Revisar</span>
+        )}
+      </div>
       <p className="panel-note">
         {failing === 0
-          ? 'Todas las combinaciones de texto cumplen el nivel AA de accesibilidad.'
+          ? 'Todos los textos cumplen el nivel AA de accesibilidad: la prueba está lista para producción.'
           : `${failing} ${failing === 1 ? 'combinación queda' : 'combinaciones quedan'} por debajo de 4.5:1. Úsalas solo en textos grandes o decorativos.`}
       </p>
       <ul className="contrast-list">

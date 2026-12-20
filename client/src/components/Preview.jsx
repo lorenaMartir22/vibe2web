@@ -2,15 +2,31 @@ import { useState } from 'react';
 import { cssVars } from '../lib/theme.js';
 
 // Una landing de ejemplo con el tema aplicado, para juzgarlo en contexto real.
-export default function Preview({ theme }) {
+function RegMark({ className }) {
+  return (
+    <svg className={className} viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="#000" strokeWidth="1">
+      <circle cx="9" cy="9" r="5" />
+      <path d="M9 0v18M0 9h18" />
+    </svg>
+  );
+}
+
+export default function Preview({ theme, proofNumber }) {
   const [replay, setReplay] = useState(0);
   const [sent, setSent] = useState(false);
   const words = theme.keywords?.length ? theme.keywords : ['Cercano', 'Cuidado', 'Propio'];
 
   return (
-    <section className="preview-wrap" aria-label="Vista previa">
-      <div className="preview-bar">
-        <span>Vista previa</span>
+    <section className="proof" aria-label="Vista previa">
+      <span className="crop tl" aria-hidden="true" />
+      <span className="crop tr" aria-hidden="true" />
+      <span className="crop bl" aria-hidden="true" />
+      <span className="crop br" aria-hidden="true" />
+      <RegMark className="reg top" />
+      <RegMark className="reg bottom" />
+
+      <div className="proof-bar">
+        <span>Vista previa de una página con tu identidad</span>
         <button type="button" className="btn secondary small" onClick={() => setReplay((n) => n + 1)}>
           Repetir entrada
         </button>
@@ -62,6 +78,15 @@ export default function Preview({ theme }) {
         </form>
 
         <footer className="pv-foot">Hecho con {theme.fonts.heading} y {theme.fonts.body}</footer>
+      </div>
+
+      <div className="slug" aria-hidden="true">
+        <span>Vibe2Web / prueba {proofNumber} / {theme.name}</span>
+        <span className="slug-bar">
+          {Object.values(theme.colors).map((hex, i) => (
+            <i key={i} style={{ background: hex }} />
+          ))}
+        </span>
       </div>
     </section>
   );
