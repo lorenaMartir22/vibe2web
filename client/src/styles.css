@@ -101,6 +101,7 @@ a { text-underline-offset: 0.2em; }
 .vibe-box textarea::placeholder { color: #75756f; }
 .vibe-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
 .vibe-actions .shortcut { color: var(--ink-soft); font-size: 0.85rem; }
+@media (pointer: coarse) { .vibe-actions .shortcut { display: none; } }
 .examples { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
 .examples span { color: var(--ink-soft); font-size: 0.88rem; margin-right: 0.25rem; align-self: center; }
 .chip {
@@ -252,6 +253,7 @@ a { text-underline-offset: 0.2em; }
   .strip { grid-template-columns: 1fr; gap: 3px; }
   .patch { grid-template-columns: 1fr auto; grid-template-rows: auto auto; }
   .patch-ink { min-height: 4.5rem; flex-direction: row; align-items: center; }
+  .patch-hex { align-self: center; }
   .patch-tints { grid-column: 1; margin-top: 0; height: 10px; }
   .patch-tools { grid-column: 2; grid-row: 1 / span 2; padding: 0 0 0 0.5rem; align-items: center; }
   .overprint { padding: 0.75rem 0 0; grid-template-columns: 9rem 1fr; gap: 0.75rem; align-items: center; }
