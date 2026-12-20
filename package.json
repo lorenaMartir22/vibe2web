@@ -1,6 +1,7 @@
 {
   "name": "vibe2web",
   "private": true,
+  "type": "module",
   "version": "0.1.0",
   "description": "Describe a vibe, get a complete visual identity for your website.",
   "scripts": {
