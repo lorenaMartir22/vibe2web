@@ -29,8 +29,9 @@ export default function VibeForm({ vibe, setVibe, onGenerate, loading, hasTheme 
         />
         <div className="vibe-actions">
           <button className="btn" type="submit" disabled={loading || vibe.trim().length < 3}>
-            {loading ? 'Generando…' : hasTheme ? 'Generar de nuevo' : 'Generar identidad'}
+            {loading ? 'Generando…' : hasTheme ? 'Generar otra versión' : 'Generar identidad'}
           </button>
+          <span className="shortcut">o pulsa Ctrl + Enter</span>
         </div>
         <div className="examples">
           <span>Prueba con:</span>
