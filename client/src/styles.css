@@ -113,6 +113,7 @@ a { text-underline-offset: 0.2em; }
   cursor: pointer;
 }
 .chip:hover { border-color: var(--ink); }
+.chip-plus { margin-right: 0.3rem; font-weight: 700; color: var(--magenta-text); }
 
 /* Guía: discreta y cerrada por defecto */
 .guide { margin-top: 1.25rem; max-width: 46rem; font-size: 0.9rem; color: var(--ink-soft); }

@@ -1,12 +1,15 @@
-const EXAMPLES = [
-  'Librería acogedora para jóvenes, otoñal, tipo BookTok',
-  'App de fitness enérgica y minimalista',
-  'Joyería de lujo, nocturna y elegante',
-  'Startup de IA futurista pero cercana',
-  'Cafetería de barrio con aire retro'
-];
+import { useRef } from 'react';
+import { suggestionsFor, appendIdea } from '../lib/suggestions.js';
 
 export default function VibeForm({ vibe, setVibe, onGenerate, loading, hasTheme }) {
+  const fieldRef = useRef(null);
+  const { mode, items } = suggestionsFor(vibe);
+
+  const pick = (item) => {
+    setVibe(mode === 'examples' ? item : appendIdea(vibe, item));
+    fieldRef.current?.focus();
+  };
+
   const submit = (e) => {
     e.preventDefault();
     onGenerate();
@@ -19,6 +22,7 @@ export default function VibeForm({ vibe, setVibe, onGenerate, loading, hasTheme 
         <label htmlFor="vibe" className="sr-only">Describe el estilo de tu web</label>
         <textarea
           id="vibe"
+          ref={fieldRef}
           value={vibe}
           maxLength={400}
           placeholder="Por ejemplo: una floristería de pueblo, luminosa, con algo de nostalgia"
@@ -33,14 +37,18 @@ export default function VibeForm({ vibe, setVibe, onGenerate, loading, hasTheme 
           </button>
           <span className="shortcut">o pulsa Ctrl + Enter (Cmd + Enter en Mac)</span>
         </div>
-        <div className="examples">
-          <span>Prueba con:</span>
-          {EXAMPLES.map((ex) => (
-            <button key={ex} type="button" className="chip" onClick={() => setVibe(ex)}>
-              {ex}
-            </button>
-          ))}
-        </div>
+        {items.length > 0 && (
+          <div className="examples" aria-live="polite">
+            <span>{mode === 'examples' ? 'Prueba con:' : 'Añade:'}</span>
+            {items.map((item) => (
+              <button key={item} type="button" className="chip" onClick={() => pick(item)}>
+                {mode === 'add' && <span aria-hidden="true" className="chip-plus">+</span>}
+                {mode === 'add' && <span className="sr-only">Añadir </span>}
+                {item}
+              </button>
+            ))}
+          </div>
+        )}
       </form>
 
       <details className="guide">
@@ -48,7 +56,7 @@ export default function VibeForm({ vibe, setVibe, onGenerate, loading, hasTheme 
         <ol>
           <li>
             <strong>Describe la sensación.</strong> Di qué es, para quién y cómo debe sentirse: sector, público, época,
-            adjetivos. Cuanto más concreto, mejor resultado.
+            adjetivos. Cuanto más concreto, mejor resultado. Las sugerencias de debajo cambian según lo que escribas.
           </li>
           <li>
             <strong>Ajusta.</strong> Bloquea los colores o fuentes que quieras conservar y pulsa “Generar otra versión”
