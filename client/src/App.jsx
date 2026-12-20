@@ -5,6 +5,7 @@ import ContrastReport from './components/ContrastReport.jsx';
 import FontsPanel from './components/FontsPanel.jsx';
 import MotionPanel from './components/MotionPanel.jsx';
 import Preview from './components/Preview.jsx';
+import ExportPanel from './components/ExportPanel.jsx';
 import { generateTheme } from './lib/api.js';
 import { makeAccessible, withDerived } from './lib/theme.js';
 import { useGoogleFonts } from './lib/useGoogleFonts.js';
@@ -96,6 +97,8 @@ export default function App() {
             </div>
             <Preview theme={theme} />
           </div>
+
+          <ExportPanel theme={theme} />
         </main>
       ) : (
         <p className="empty">Describe un estilo arriba y aquí aparecerá tu identidad visual.</p>

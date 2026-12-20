@@ -400,3 +400,28 @@ button, input, textarea, select { font: inherit; color: inherit; }
   color: var(--color-muted);
   font-size: 0.85rem;
 }
+
+/* Exportar */
+.tabs { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-bottom: 0.6rem; }
+.tab {
+  border: 1px solid var(--rule);
+  background: #fff;
+  border-radius: 6px;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+.tab[aria-selected='true'] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.code {
+  margin: 0 0 0.8rem;
+  max-height: 22rem;
+  overflow: auto;
+  padding: 1rem;
+  border-radius: 8px;
+  background: #1e2328;
+  color: #e8ebe6;
+  font: 0.85rem/1.55 ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  tab-size: 2;
+}
+.export-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.export-status { color: var(--graphite); font-size: 0.88rem; }
